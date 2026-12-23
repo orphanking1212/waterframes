@@ -1,0 +1,24 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    version = neoforgeversion
+
+    runs {
+        client {
+            client()
+            gameDirectory = rootProject.file('runs/neoforge')
+        }
+    }
+
+    mods {
+        register(modid) { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    implementation "com.github.SrRapero720:watermedia:$watermediaversion"
+    runtimeOnly "com.github.SrRapero720:watermedia-binaries:$watermediaversion"
+    implementation "maven.modrinth:waterframes:$waterframesneoforge"
+}

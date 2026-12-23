@@ -1,0 +1,40 @@
+modLoader="javafml"
+loaderVersion="$fmlrange"
+license="$modlicense"
+
+[[mods]]
+	modId="$modid"
+	version="$modversion"
+	displayName="$modname"
+	displayTest="IGNORE_ALL_VERSION"
+	authors="$modauthor"
+	side="CLIENT"
+	description='''$moddesc'''
+
+[[dependencies.$modid]]
+	modId="neoforge"
+	type="required"
+	versionRange="$neoforgerange"
+	ordering="NONE"
+	side="CLIENT"
+
+[[dependencies.$modid]]
+	modId="minecraft"
+	type="required"
+	versionRange="$minecraftrange"
+	ordering="NONE"
+	side="CLIENT"
+
+[[dependencies.$modid]]
+	modId="watermedia"
+	type="required"
+	versionRange="$watermediarange"
+	ordering="AFTER"
+	side="CLIENT"
+
+[[dependencies.$modid]]
+	modId="waterframes"
+	type="required"
+	versionRange="$waterframesrange"
+	ordering="AFTER"
+	side="CLIENT"

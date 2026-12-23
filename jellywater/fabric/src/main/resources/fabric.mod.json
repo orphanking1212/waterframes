@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "$modid",
+  "version": "$modversion",
+  "name": "$modname",
+  "description": "$moddesc",
+  "authors": ["$modauthor"],
+  "license": "$modlicense",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.jellywater.fabric.JellywaterFabric"]
+  },
+  "depends": {
+    "fabricloader": "$fabricloaderrange",
+    "minecraft": "$fabricminecraftrange",
+    "java": ">=$javaversion",
+    "fabric-api": "*",
+    "watermedia": "$fabricwatermediarange",
+    "waterframes": "$fabricwaterframesrange"
+  }
+}

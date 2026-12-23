@@ -1,0 +1,29 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+// VANILLA MINECRAFT WITHOUT A LOADER, SO A LOADER CLASS USED FROM HERE FAILS TO COMPILE
+neoForge {
+    neoFormVersion = neoformversion
+}
+
+jar.enabled = false
+
+dependencies {
+    compileOnly "com.github.SrRapero720:watermedia:$watermediaversion"
+    compileOnly "maven.modrinth:waterframes:$waterframesneoforge"
+
+    testImplementation "com.github.SrRapero720:watermedia:$watermediaversion"
+    testImplementation "com.github.SrRapero720:waterconfig:$waterconfigversion"
+    testImplementation 'com.google.code.gson:gson:2.10.1' // THE ONE MINECRAFT 1.21.1 SHIPS
+    testImplementation "org.junit.jupiter:junit-jupiter:$junitversion"
+    testRuntimeOnly 'org.apache.logging.log4j:log4j-core:2.22.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging { events 'failed', 'skipped'; exceptionFormat = 'full' }
+    // A REAL SERVER TO TEST AGAINST, SEE docs/TESTING.md
+    ['JELLYFIN_URL', 'JELLYFIN_USER', 'JELLYFIN_PASSWORD'].each { inputs.property(it, providers.environmentVariable(it).orElse('')) }
+}

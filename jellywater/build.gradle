@@ -1,0 +1,54 @@
+plugins {
+    // THE LOADER PLUGINS LOAD ONCE HERE SO EVERY SUBPROJECT SHARES THEIR CLASSES
+    id 'net.neoforged.moddev' apply false
+    id 'net.fabricmc.fabric-loom-remap' apply false
+}
+
+version = modversion
+
+def common = project(':common')
+def declared = new Properties()
+file('gradle.properties').withReader('UTF-8') { declared.load(it) }
+def resourceProperties = providers.gradlePropertiesPrefixedBy('').get().subMap(declared.stringPropertyNames())
+
+subprojects {
+    apply plugin: 'java'
+
+    java.toolchain.languageVersion = JavaLanguageVersion.of(javaversion as int)
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+    repositories {
+        mavenCentral()
+        maven {
+            url = 'https://maven.parchmentmc.org'
+            content { includeGroup 'org.parchmentmc.data' }
+        }
+        maven { // WATERMEDIA AND WATERCONFIG
+            url = 'https://jitpack.io'
+            content { includeGroup 'com.github.SrRapero720' }
+        }
+        maven { // WATERFRAMES
+            url = 'https://api.modrinth.com/maven'
+            content { includeGroup 'maven.modrinth' }
+        }
+    }
+
+    dependencies {
+        compileOnly "com.github.SrRapero720:waterconfig:$waterconfigversion"
+    }
+}
+
+// EVERY LOADER COMPILES THE COMMON SOURCES INTO ITS OWN JAR
+configure([project(':neoforge'), project(':fabric')]) {
+    base.archivesName = modid
+    version = "${name.toUpperCase()}-mc$mcversion-v$modversion"
+
+    dependencies { compileOnly project(common.path) }
+    tasks.named('compileJava', JavaCompile) { source common.sourceSets.main.allJava }
+
+    processResources {
+        from common.sourceSets.main.resources
+        inputs.properties(resourceProperties)
+        filesMatching(['META-INF/neoforge.mods.toml', 'fabric.mod.json', 'pack.mcmeta']) { expand(resourceProperties) }
+    }
+}

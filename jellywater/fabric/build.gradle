@@ -1,0 +1,26 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+loom {
+    runs {
+        client { runDirectory = rootProject.file('runs/fabric') }
+    }
+    mods {
+        register(modid) { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:$mcversion"
+    mappings loom.layered {
+        officialMojangMappings()
+        parchment "org.parchmentmc.data:parchment-${property('neoForge.parchment.minecraftVersion')}:${property('neoForge.parchment.mappingsVersion')}@zip"
+    }
+    modImplementation "net.fabricmc:fabric-loader:$fabricloaderversion"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:$fabricapiversion"
+    modImplementation "com.github.SrRapero720:watermedia:$watermediaversion"
+    modRuntimeOnly "com.github.SrRapero720:watermedia-binaries:$watermediaversion"
+    runtimeOnly "com.github.SrRapero720:waterconfig:$waterconfigversion"
+    modImplementation "maven.modrinth:waterframes:$waterframesfabric"
+}
